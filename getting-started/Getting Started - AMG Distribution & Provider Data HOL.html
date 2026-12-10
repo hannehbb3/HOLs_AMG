@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<base target="_blank">
+<title>AMG — Distribution &amp; Provider Data Hands-On Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sf-blue: #29B5E8;
+    --sf-link: #249EDC;
+    --sf-dark-bg: #212C36;
+    --sf-mid-blue: #11567F;
+    --sf-dark: #000000;
+    --sf-star-blue: #71D3DC;
+    --sf-orange: #FF9F36;
+    --sf-purple: #7D44CF;
+    --sf-rose: #D45B90;
+    --sf-gray: #8A999E;
+    --sf-light: #F4F7FA;
+    --sf-border: #E0E7EF;
+    --sf-body-text: #333333;
+    --sf-green: #00C9A7;
+    --sf-code-bg: #2d333b;
+    --sf-code-text: #F8F8F2;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Lato', Arial, Helvetica, sans-serif;
+    color: var(--sf-body-text);
+    background: #fff;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Lato', Arial, Helvetica, sans-serif;
+    font-weight: 900;
+  }
+  a { color: var(--sf-link); text-decoration: underline; }
+  a:hover { color: var(--sf-mid-blue); }
+
+  .header {
+    background: #202C35 url("bg-texture.svg") repeat center center;
+    color: #fff;
+    padding: 48px 60px 52px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to bottom, transparent 0%, #202C35 75%);
+    pointer-events: none;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 1;
+  }
+  .header-logo img { height: 44px; width: auto; }
+  .header-logo-customer img {
+    height: 60px;
+    width: auto;
+    background: rgba(255, 255, 255, 0.92);
+    padding: 10px 18px;
+    border-radius: 8px;
+  }
+  .header h1 {
+    font-size: 36px;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 6px;
+    position: relative;
+    z-index: 1;
+  }
+  .header h1 span { color: var(--sf-blue); }
+  .header .subtitle {
+    font-size: 17px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.78);
+    position: relative;
+    z-index: 1;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 36px 32px 64px;
+  }
+
+  .what-youll-build {
+    background: var(--sf-light);
+    border: 1px solid var(--sf-border);
+    border-left: 5px solid var(--sf-blue);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+  }
+  .what-youll-build h2 {
+    color: var(--sf-mid-blue);
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+  .build-highlights {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .build-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .build-icon { font-size: 20px; line-height: 1.4; }
+  .build-item strong { display: block; color: var(--sf-mid-blue); }
+
+  .callout {
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 18px 0;
+    border-left: 5px solid var(--sf-blue);
+    background: var(--sf-light);
+  }
+  .callout.blue { border-left-color: var(--sf-blue); background: #F0F8FF; }
+  .callout.orange { border-left-color: var(--sf-orange); background: #FFF8EE; }
+  .callout.green { border-left-color: var(--sf-green); background: #EEFCF8; }
+  .callout strong { color: #111; }
+
+  .step-overview {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .step-card {
+    border: 1px solid var(--sf-border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    background: #fff;
+  }
+  .step-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .step-badge {
+    background: var(--sf-mid-blue);
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .step-type {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .step-type.notebook { background: #E3F2FD; color: var(--sf-mid-blue); }
+  .step-type.ui { background: #FFF3E0; color: #B45309; }
+  .step-card h3 { font-size: 16px; color: var(--sf-mid-blue); margin-bottom: 6px; }
+  .step-card p { font-size: 14px; color: #555; margin-bottom: 8px; }
+  .time-tag { font-size: 12px; color: var(--sf-gray); font-weight: 700; }
+
+  .section-divider {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 32px 0;
+  }
+
+  .section { margin-bottom: 12px; }
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+  .step-number {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--sf-mid-blue);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .step-header h2 { color: var(--sf-mid-blue); font-size: 24px; }
+  .step-meta {
+    font-size: 14px;
+    color: var(--sf-gray);
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+
+  .ui-steps {
+    margin: 12px 0 16px 22px;
+  }
+  .ui-steps li { margin-bottom: 8px; }
+
+  .objects-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .objects-table th, .objects-table td {
+    border: 1px solid var(--sf-border);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .objects-table th {
+    background: var(--sf-mid-blue);
+    color: #fff;
+  }
+
+  code {
+    font-family: 'Source Code Pro', monospace;
+    background: var(--sf-light);
+    border: 1px solid var(--sf-border);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 0.9em;
+    color: var(--sf-mid-blue);
+  }
+
+  .doc-link { font-size: 14px; margin-top: 10px; }
+
+  .next-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 12px;
+  }
+  .next-card {
+    border: 1px solid var(--sf-border);
+    border-radius: 8px;
+    padding: 18px;
+    background: var(--sf-light);
+  }
+  .next-card h3 { color: var(--sf-mid-blue); font-size: 16px; margin-bottom: 8px; }
+  .next-card p { font-size: 14px; }
+
+  .footer {
+    text-align: center;
+    font-size: 13px;
+    color: var(--sf-gray);
+    padding: 24px;
+    border-top: 1px solid var(--sf-border);
+  }
+
+  @media print {
+    @page { size: A4; margin: 10mm 0; }
+    @page:first { margin: 0 0 10mm 0; }
+    .header { overflow: visible; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .header::after { display: none; }
+    .container { padding: 5mm 12mm; }
+    .callout, .step-card, .next-card, .what-youll-build {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .step-badge, .step-number, .objects-table th {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="header-logo-customer"><img src="AMG_logo.png" alt="AMG"></div>
+    <div class="header-logo"><img src="snowflake-logo-full.png" alt="Snowflake" style="filter: brightness(0) invert(1);"></div>
+  </div>
+  <h1><span>AMG</span> Distribution &amp; Provider Data Hands-On Lab</h1>
+  <div class="subtitle">Self-Paced Leave-Behind Guide &bull; Complete in ~90 minutes (or pick up where you left off)</div>
+</div>
+
+<div class="container">
+
+  <div class="what-youll-build">
+    <h2>What You'll Build</h2>
+    <p>In about 90 minutes, you will build a complete, governed distribution and third-party provider data platform in Snowflake, from raw CSV/Excel uploads and messy SQL Server extracts to Dynamic Tables, row-level governance, and a natural-language analyst in Snowflake CoWork.</p>
+    <div class="build-highlights">
+      <div class="build-item">
+        <span class="build-icon">&#9881;&#65039;</span>
+        <div><strong>Automated Medallion Pipeline</strong><span>Ingest spreadsheets with schema inference and build a Bronze &rarr; Silver &rarr; Gold Dynamic Tables pipeline driven by rule tables, not code deployments.</span></div>
+      </div>
+      <div class="build-item">
+        <span class="build-icon">&#128274;</span>
+        <div><strong>Third-Party Provider &amp; Governance Layer</strong><span>Handle unannounced provider column changes with schema evolution, route bad rows to an exceptions queue, fuzzy-match manager names, and enforce masking and row-access policies.</span></div>
+      </div>
+      <div class="build-item">
+        <span class="build-icon">&#128172;</span>
+        <div><strong>Self-Serve AI &amp; BI</strong><span>Publish a semantic view and Snowflake CoWork agent so business users can ask questions in plain English, plus a reusable Python loader for real <code>.xlsx</code> workbooks.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout orange">
+    <strong>Where Did You Leave Off? (Catch-Up &amp; Reset)</strong>
+    If you didn't finish during the live session, you do <strong>not</strong> need to start over. Open <code>99_reset.ipynb</code> and run only the catch-up cell for the last module you want to skip past (Module 1, 2/3, or 4), then jump straight into the next notebook. Need a clean slate? Run the <em>Full reset</em> cell at the bottom of <code>99_reset.ipynb</code> and restart at <code>00_setup.ipynb</code>.
+  </div>
+
+  <h2 style="margin-top: 28px; margin-bottom: 14px; color: var(--sf-mid-blue);">Lab Overview</h2>
+  <div class="step-overview">
+    <div class="step-card">
+      <div class="step-card-header"><span class="step-badge">Step 1</span><span class="step-type notebook">Notebook</span></div>
+      <h3>Environment Setup (<code>00_setup.ipynb</code>)</h3>
+      <p>Create <code>AMG_HOL_WH</code>, <code>AMG_HOL</code>, schemas, synthetic SQL Server extracts, and the <code>HOL_UPLOADS</code> stage.</p>
+      <span class="time-tag">~5 min</span>
+    </div>
+    <div class="step-card">
+      <div class="step-card-header"><span class="step-badge">Step 2</span><span class="step-type ui">UI + Notebook</span></div>
+      <h3>Module 1: Land the Data (<code>01_land_the_data.ipynb</code>)</h3>
+      <p>Upload <code>affiliate_targets.csv</code>, infer its schema automatically, and inspect messy source channel values.</p>
+      <span class="time-tag">~20 min</span>
+    </div>
+    <div class="step-card">
+      <div class="step-card-header"><span class="step-badge">Step 3</span><span class="step-type notebook">Notebook</span></div>
+      <h3>Module 2: Bronze to Silver to Gold (<code>02_gold_layer.ipynb</code>)</h3>
+      <p>Build Dynamic Tables with <code>TARGET_LAG</code>, rule-table exclusions, and inspect lineage in Snowsight.</p>
+      <span class="time-tag">~20 min</span>
+    </div>
+    <div class="step-card">
+      <div class="step-card-header"><span class="step-badge">Step 4</span><span class="step-type notebook">Notebook</span></div>
+      <h3>Module 3: A Day in the Life (<code>03_day_in_the_life.ipynb</code>)</h3>
+      <p>Answer analyst asks on governed gold data, trace an unmapped channel (<code>Instl</code>), and fix it with one row.</p>
+      <span class="time-tag">~20 min</span>
+    </div>
+    <div class="step-card">
+      <div class="step-card-header"><span class="step-badge">Step 5</span><span class="step-type ui">UI + Notebook</span></div>
+      <h3>Module 4: Third-Party Provider Data (<code>04_third_party_data.ipynb</code>)</h3>
+      <p>Handle an unannounced <code>Domicile</code> column, triage bad rows in an exceptions queue, and fuzzy-match managers.</p>
+      <span class="time-tag">~20 min</span>
+    </div>
+    <div class="step-card">
+      <div class="step-card-header"><span class="step-badge">Step 6</span><span class="step-type notebook">Notebook</span></div>
+      <h3>Module 5: Access, AI &amp; BI (<code>05_access_ai_bi.ipynb</code>)</h3>
+      <p>Apply masking and row-access policies, query a semantic view, and publish an agent to Snowflake CoWork.</p>
+      <span class="time-tag">~15 min</span>
+    </div>
+    <div class="step-card">
+      <div class="step-card-header"><span class="step-badge">Step 7</span><span class="step-type notebook">Notebook</span></div>
+      <h3>Module 6: Your Own Asks (<code>06_your_own_asks.ipynb</code>)</h3>
+      <p>Five self-serve SQL &amp; governance exercises with hints (solutions in <code>06_answer_key.ipynb</code>).</p>
+      <span class="time-tag">~10+ min</span>
+    </div>
+    <div class="step-card">
+      <div class="step-card-header"><span class="step-badge">Bonus</span><span class="step-type ui">UI + Notebook</span></div>
+      <h3>Load a Real Excel Workbook (<code>07_bonus_excel.ipynb</code>)</h3>
+      <p>Deploy <code>BRONZE.LOAD_EXCEL</code> (Python + openpyxl) to ingest multi-tab <code>.xlsx</code> files with banner rows.</p>
+      <span class="time-tag">~15 min</span>
+    </div>
+  </div>
+
+  <img class="section-divider" src="snowflake-linebreak.webp" alt="">
+
+  <div class="section" id="step-1">
+    <div class="step-header">
+      <span class="step-number">1</span>
+      <h2>Environment Setup &amp; Notebook Import</h2>
+    </div>
+    <p class="step-meta">Notebook: <code>00_setup.ipynb</code> &bull; Role: <code>ACCOUNTADMIN</code></p>
+    <p>Sign in to your lab account as <code>ACCOUNTADMIN</code>, import all files from <code>notebooks/</code> into <strong>Projects &gt; Workspaces</strong> (<strong>+ Add new &gt; Upload files</strong>), and connect to compute once.</p>
+    <ol class="ui-steps">
+      <li>Open <code>00_setup.ipynb</code> and click <strong>Connect</strong> in the notebook toolbar.</li>
+      <li>Select <strong>Create new service</strong>: Name <code>AMG_HOL_SERVICE</code>, Compute pool <code>SYSTEM_COMPUTE_POOL_CPU</code>, Idle timeout <strong>60 minutes</strong>, then click <strong>Create and connect</strong> (takes 1&ndash;3 minutes).</li>
+      <li>For every later notebook, click <strong>Connect</strong> and pick the existing <code>AMG_HOL_SERVICE</code>.</li>
+      <li>Click <strong>Run all</strong> in <code>00_setup.ipynb</code>. It enables cross-region AI inference, creates the lab environment, and loads synthetic SQL Server extracts.</li>
+    </ol>
+    <table class="objects-table">
+      <thead><tr><th>Object Type</th><th>Name</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Warehouse</td><td><code>AMG_HOL_WH</code></td><td>X-Small compute (auto-suspends after 60s idle)</td></tr>
+        <tr><td>Database &amp; Schemas</td><td><code>AMG_HOL</code> (<code>BRONZE</code>, <code>SILVER</code>, <code>GOLD</code>, <code>GOV</code>)</td><td>Medallion layers + governance schema</td></tr>
+        <tr><td>Stage</td><td><code>AMG_HOL.BRONZE.HOL_UPLOADS</code></td><td>Landing stage for CSV and Excel uploads</td></tr>
+        <tr><td>Source Tables</td><td><code>BRONZE.SRC_AFFILIATES</code>, <code>SRC_PRODUCTS</code>, <code>SRC_ADVISORS</code>, <code>SRC_FLOWS</code></td><td>Synthetic SQL Server domain with realistic data issues</td></tr>
+      </tbody>
+    </table>
+    <div class="callout green">
+      <strong>What happens behind the scenes (Moment of Truth):</strong> Every row in <code>CHECKPOINT 00</code> at the bottom of the notebook should say <strong>PASS</strong>. If AI shows FAIL, re-run Step 1 (cross-region inference) and wait one minute.
+    </div>
+    <p class="doc-link">&#128214; <a href="https://docs.snowflake.com/en/user-guide/ui-snowsight/notebooks">Snowflake Notebooks in Snowsight</a> &bull; <a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cross-region-inference">Cross-Region Inference</a></p>
+  </div>
+
+  <img class="section-divider" src="snowflake-linebreak.webp" alt="">
+
+  <div class="section" id="step-2">
+    <div class="step-header">
+      <span class="step-number">2</span>
+      <h2>Module 1: Land the Data</h2>
+    </div>
+    <p class="step-meta">Notebook: <code>01_land_the_data.ipynb</code> &bull; Data: <code>data/affiliate_targets.csv</code></p>
+    <p>Upload AMG's affiliate targets spreadsheet (saved as CSV) to the stage, let Snowflake infer the schema from the header, and load it without writing any DDL.</p>
+    <ol class="ui-steps">
+      <li>In Snowsight's left menu, open <strong>Catalog &gt; Database Explorer &gt; AMG_HOL &gt; BRONZE &gt; Stages &gt; HOL_UPLOADS</strong>.</li>
+      <li>Click <strong>+ Files</strong> (top right), drop <code>data/affiliate_targets.csv</code>, and click <strong>Upload</strong>.</li>
+      <li>Return to <code>01_land_the_data.ipynb</code> and run the cells top to bottom.</li>
+    </ol>
+    <div class="callout blue">
+      <strong>Consideration:</strong> If the Snowsight stage upload is blocked or fails, run the optional <code>fallback_affiliate_targets</code> cell in the notebook—it writes the exact same CSV directly to <code>HOL_UPLOADS</code>.
+    </div>
+    <div class="callout green">
+      <strong>What happens behind the scenes (Moment of Truth):</strong> <code>CHECKPOINT 01</code> confirms <code>BRONZE.AFFILIATE_TARGETS</code> is populated and shows the messy channel values in <code>SRC_ADVISORS</code> (<code>RIA</code>, <code>ria </code>, <code>Registered Investment Adviser</code>).
+    </div>
+    <p class="doc-link">&#128214; <a href="https://docs.snowflake.com/en/sql-reference/functions/infer_schema">INFER_SCHEMA</a> &bull; <a href="https://docs.snowflake.com/en/sql-reference/sql/copy-into-table">COPY INTO &lt;table&gt;</a></p>
+  </div>
+
+  <img class="section-divider" src="snowflake-linebreak.webp" alt="">
+
+  <div class="section" id="step-3">
+    <div class="step-header">
+      <span class="step-number">3</span>
+      <h2>Module 2: Bronze to Silver to Gold</h2>
+    </div>
+    <p class="step-meta">Notebook: <code>02_gold_layer.ipynb</code></p>
+    <p>Build the entire transformation pipeline using <strong>Dynamic Tables</strong>. You write a <code>SELECT</code>, declare <code>TARGET_LAG = '1 hour'</code>, and Snowflake handles incremental refreshes and dependency ordering automatically.</p>
+    <table class="objects-table">
+      <thead><tr><th>Object Type</th><th>Name</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Rule Tables</td><td><code>SILVER.CHANNEL_MAP</code>, <code>SILVER.EXCLUDED_FIRMS</code></td><td>Data-driven business rules (updated via <code>INSERT</code>, not code)</td></tr>
+        <tr><td>Silver Dynamic Tables</td><td><code>SILVER.ADVISORS</code>, <code>SILVER.FLOWS</code>, <code>SILVER.PRODUCTS</code></td><td>Cleansed, deduplicated, standardized domain tables</td></tr>
+        <tr><td>Gold Dynamic Table</td><td><code>GOLD.NET_FLOWS_MONTHLY</code></td><td>Business-ready monthly net flows by advisor, firm, channel, affiliate</td></tr>
+      </tbody>
+    </table>
+    <ol class="ui-steps">
+      <li>Run all cells in <code>02_gold_layer.ipynb</code> to create the rule tables, Silver DTs, and Gold DT, then exclude <code>AMG TEST DESK</code> via one row in <code>SILVER.EXCLUDED_FIRMS</code>.</li>
+      <li>In Snowsight, open <strong>Catalog &gt; Database Explorer &gt; AMG_HOL &gt; GOLD &gt; Dynamic Tables &gt; NET_FLOWS_MONTHLY</strong> and click the <strong>Graph</strong> tab to inspect end-to-end lineage.</li>
+    </ol>
+    <div class="callout green">
+      <strong>What happens behind the scenes (Moment of Truth):</strong> <code>CHECKPOINT 02</code> passes, and <code>AMG TEST DESK</code> disappears from <code>GOLD.NET_FLOWS_MONTHLY</code> immediately after the rule-table insert and refresh.
+    </div>
+    <p class="doc-link">&#128214; <a href="https://docs.snowflake.com/en/user-guide/dynamic-tables-about">About Dynamic Tables</a> &bull; <a href="https://docs.snowflake.com/en/user-guide/dynamic-tables-monitor">Monitoring Dynamic Tables</a></p>
+  </div>
+
+  <img class="section-divider" src="snowflake-linebreak.webp" alt="">
+
+  <div class="section" id="step-4">
+    <div class="step-header">
+      <span class="step-number">4</span>
+      <h2>Module 3: A Day in the Life</h2>
+    </div>
+    <p class="step-meta">Notebook: <code>03_day_in_the_life.ipynb</code></p>
+    <p>Step into the role of a distribution analyst answering three morning asks on governed gold data: affiliate target attainment, channel net flows, and fixing an unmapped channel (<code>Instl</code>).</p>
+    <div class="callout blue">
+      <strong>Consideration:</strong> Adding one row (<code>'Instl' &rarr; 'Institutional'</code>) to <code>SILVER.CHANNEL_MAP</code> fixes every downstream table and report on the next refresh—no ticket, no code deployment.
+    </div>
+    <div class="callout green">
+      <strong>What happens behind the scenes (Moment of Truth):</strong> <code>CHECKPOINT 03</code> confirms zero <code>Unmapped</code> channel rows remain in <code>GOLD.NET_FLOWS_MONTHLY</code>.
+    </div>
+    <p class="doc-link">&#128214; <a href="https://docs.snowflake.com/en/user-guide/ui-snowsight-charts">Visualizing Query Results in Snowsight</a></p>
+  </div>
+
+  <img class="section-divider" src="snowflake-linebreak.webp" alt="">
+
+  <div class="section" id="step-5">
+    <div class="step-header">
+      <span class="step-number">5</span>
+      <h2>Module 4: Third-Party Provider Data</h2>
+    </div>
+    <p class="step-meta">Notebook: <code>04_third_party_data.ipynb</code> &bull; Data: <code>provider_a_holdings.csv</code>, <code>provider_b_holdings_v2.csv</code></p>
+    <p>Land monthly holdings from two providers with different schemas, handle an unannounced <code>Domicile</code> column via <code>ENABLE_SCHEMA_EVOLUTION = TRUE</code>, triage bad rows in an exceptions queue, and fuzzy-match manager names to AMG affiliates.</p>
+    <ol class="ui-steps">
+      <li>Upload <code>data/provider_a_holdings.csv</code> and <code>data/provider_b_holdings_v2.csv</code> to <strong>AMG_HOL &gt; BRONZE &gt; Stages &gt; HOL_UPLOADS</strong> (or use the fallback cells in the notebook).</li>
+      <li>Run the notebook top to bottom to load both files, review the exceptions queue, approve/reject bad rows, and score manager matches with <code>JAROWINKLER_SIMILARITY</code> (and optionally <code>AI_SIMILARITY</code>).</li>
+    </ol>
+    <div class="callout green">
+      <strong>What happens behind the scenes (Moment of Truth):</strong> <code>Domicile</code> is added automatically to Provider B's table without failing the load, and <code>CHECKPOINT 04</code> confirms <code>GOLD.AFFILIATE_360</code> combines approved provider holdings with AMG flows.
+    </div>
+    <p class="doc-link">&#128214; <a href="https://docs.snowflake.com/en/user-guide/data-load-schema-evolution">Table Schema Evolution</a> &bull; <a href="https://docs.snowflake.com/en/sql-reference/functions/jarowinkler_similarity">JAROWINKLER_SIMILARITY</a></p>
+  </div>
+
+  <img class="section-divider" src="snowflake-linebreak.webp" alt="">
+
+  <div class="section" id="step-6">
+    <div class="step-header">
+      <span class="step-number">6</span>
+      <h2>Module 5: Access, AI &amp; BI</h2>
+    </div>
+    <p class="step-meta">Notebook: <code>05_access_ai_bi.ipynb</code></p>
+    <p>Protect sensitive columns and regions with data-driven policies, publish a semantic view, and deploy an agent to <strong>Snowflake CoWork</strong>.</p>
+    <table class="objects-table">
+      <thead><tr><th>Object Type</th><th>Name</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Governance Policies</td><td>Masking &amp; Row-Access Policies (<code>GOV</code>)</td><td>Mask advisor emails and restrict regions by role via entitlement table</td></tr>
+        <tr><td>Semantic View</td><td><code>GOLD.DISTRIBUTION_SV</code></td><td>Defines metrics, dimensions, and synonyms for AI &amp; BI</td></tr>
+        <tr><td>Cortex Agent</td><td><code>AMG Distribution Analyst (Lab)</code></td><td>Published to Snowflake CoWork for natural-language Q&amp;A</td></tr>
+      </tbody>
+    </table>
+    <ol class="ui-steps">
+      <li>Run <code>05_access_ai_bi.ipynb</code> to apply policies, test <code>POLICY_CONTEXT</code> as <code>AMG_HOL_ANALYST</code>, create the semantic view, and publish the agent.</li>
+      <li>Open <strong>AI &amp; ML &gt; CoWork</strong> (or <code>ai.snowflake.com</code>), select <strong>AMG Distribution Analyst (Lab)</strong>, and ask: <em>"Which affiliates had the highest net flows in 2026?"</em></li>
+    </ol>
+    <div class="callout green">
+      <strong>What happens behind the scenes (Moment of Truth):</strong> <code>CHECKPOINT 05</code> passes, and the CoWork agent answers questions using your governed <code>GOLD</code> definitions.
+    </div>
+    <p class="doc-link">&#128214; <a href="https://docs.snowflake.com/en/user-guide/security-column-ddm-intro">Dynamic Data Masking</a> &bull; <a href="https://docs.snowflake.com/en/user-guide/views-semantic/overview">Semantic Views</a></p>
+  </div>
+
+  <img class="section-divider" src="snowflake-linebreak.webp" alt="">
+
+  <div class="section" id="step-7">
+    <div class="step-header">
+      <span class="step-number">7</span>
+      <h2>Module 6 &amp; Bonus: Take-Home Exercises</h2>
+    </div>
+    <p class="step-meta">Notebooks: <code>06_your_own_asks.ipynb</code>, <code>06_answer_key.ipynb</code>, <code>07_bonus_excel.ipynb</code></p>
+    <p>Continue after the workshop with five hands-on challenges in <code>06_your_own_asks.ipynb</code> (top advisors, redemption rate, new exclusion rule, matching a new manager, and masking advisor names), then try <code>07_bonus_excel.ipynb</code> to deploy <code>BRONZE.LOAD_EXCEL</code> and ingest <code>data/q4_pipeline_tracker.xlsx</code> directly from stage.</p>
+    <div class="callout blue">
+      <strong>Consideration:</strong> <code>07_bonus_excel.ipynb</code> only requires <code>00_setup.ipynb</code>—you can run it independently anytime.
+    </div>
+  </div>
+
+  <img class="section-divider" src="snowflake-linebreak.webp" alt="">
+
+  <h2 style="margin-top: 28px; margin-bottom: 14px; color: var(--sf-mid-blue);">Next Steps</h2>
+  <div class="next-steps">
+    <div class="next-card">
+      <h3>Connect Power BI or Tableau</h3>
+      <p>Point your BI tool to <code>&lt;account&gt;.snowflakecomputing.com</code>, warehouse <code>AMG_HOL_WH</code>, database <code>AMG_HOL</code>, schema <code>GOLD</code>. Masking and row-access policies apply automatically.</p>
+      <p class="doc-link">&#128214; <a href="https://docs.snowflake.com/en/user-guide/ecosystem-bi">BI &amp; Analytics Connectors</a></p>
+    </div>
+    <div class="next-card">
+      <h3>Automate Excel Ingestion</h3>
+      <p>Schedule <code>CALL AMG_HOL.BRONZE.LOAD_EXCEL(...)</code> with a Snowflake Task or trigger it from a stage directory table stream when files arrive.</p>
+      <p class="doc-link">&#128214; <a href="https://docs.snowflake.com/en/user-guide/tasks-intro">Introduction to Tasks</a></p>
+    </div>
+    <div class="next-card">
+      <h3>Extend the Semantic View</h3>
+      <p>Add <code>SILVER.PIPELINE</code> from the Bonus Excel lab to your semantic view and ask CoWork: <em>"What is our weighted pipeline by affiliate closing this year?"</em></p>
+      <p class="doc-link">&#128214; <a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst">Cortex Analyst</a></p>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  &copy; 2026 Snowflake Inc. All rights reserved. Prepared for AMG.
+</div>
+
+</body>
+</html>
